@@ -1,0 +1,53 @@
+## A Hypothetical Wildflower API
+**GET /creature**  
+
+Creates a new `Creature` which can now receive observations and perform actions in response to them. Returns `Creature`.
+
+**GET /creature/{id}**
+
+Retrieves information about a `Creature` with a specific `id`
+
+**GET /creature/{id}/observation**
+
+Retrieves a new `Observation` generated from the perspective of the Creature with ID `id`.
+
+**GET /creature/{id}/events**
+
+Retrieves a list of `Event` which have occurred to the creature with id `id` since the last time this was called. 
+
+**POST /creature/{id}/move**
+
+Passes a `Motion` action to the creature with id `id` which will be executed at the beginning of the next world tick.
+
+### JSON Schema
+`Creature` is all of the information about a *Creature* which is available to an Agent.
+```
+{
+    uuid: string,
+    timeCreated: number,
+    radius: number,
+    lineOfSight: Shape
+}
+```
+
+`Shape` is a Polygonal region of 2D space representing the area of the world a *Creature* can perceive.
+```
+{
+    vertices: [number, number][]
+}
+```
+
+`Observation` is a limited view of the state of the world within a vision *Shape* around a *Creature*. It contains information about other visibily `Entities`. Right now the world just contains other *Creatures*
+```
+{
+    creatures: CreatureObservation[]
+}
+```
+
+`CreatureObservation` is what is visible about one `Creature` to another `Creature`
+```
+{
+    location: [number, number]
+    hitBox: Shape
+}
+```
