@@ -78,16 +78,23 @@ This agent attempts to run away from everything by moving away from the average 
 ```
 import requests
 
+def api(endpoint):
+    return 'http://wildflower.host/api/%s' % endpoint
+
 while True:
-    creature = requests.get('http://wildflower.host/api/creature').json()
+    creature = requests.get(api('creature'))
+        .json()
     
     while creature['isAlive']:
-        observation = requests.get('http://wildflower.host/api/creature/%s/observation' % creature['id']).json()
+        observation = requests.get(api(creature/%s/observation' % creature['id'])).json()
         num_creatures_observed = len(observation['creatures'])
         
         if num_creatures_observed > 0:
             
-            observed_creature_positions = [creature_obs['location'] for creature_obs in observation['creatures']]
+            observed_creature_positions = [
+                creature_obs['location'] 
+                for creature_obs in observation['creatures']]
+
             observed_creature_position_sum = reduce(
                 lambda (x1, y1), (x2, y2): (x1 + x2, y1 + y2), 
                 creature_positions, 
@@ -103,8 +110,8 @@ while True:
                  my_position[1] - observed_creature_avg_position[1])
             
             move_data = { 'force': list(away_direction) }
-            requests.post('http://wildflower.host/api/creature/%s/move' % creature['id'], json=move_data)
+            requests.post(api(creature/%s/move' % creature['id']), json=move_data)
             
-            creature = requests.get('http://wildflower.host/api/creature/%s' % creature['id'])
+            creature = requests.get(api(creature/%s' % creature['id']))
 
 ```
