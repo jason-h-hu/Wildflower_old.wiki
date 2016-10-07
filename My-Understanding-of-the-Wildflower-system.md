@@ -99,8 +99,8 @@ while True:
                 (0, 0))
 
             observed_creature_avg_position = (
-                 creature_position_sum[0] / num_creatures_observed, 
-                 creature_position_sum[1] / num_creatures_observed)
+                 observed_creature_position_sum[0] / num_creatures_observed, 
+                 observed_creature_position_sum[1] / num_creatures_observed)
             
             my_position = creature['location']
             away_direction = (
