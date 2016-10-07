@@ -30,10 +30,14 @@ Passes a `Motion` action to the creature with id `id` which will be executed at 
 }
 ```
 
-`Shape` is a Polygonal region of 2D space representing the area of the world a *Creature* can perceive.
+`Shape` is a region of 2D space representing the area of the world a *Creature* can perceive. `type` may be `"circle"`, `"polygon"` or `"compound"`. Relevant parameters are defined for specific kinds of `Shape`
 ```
 {
-    vertices: [number, number][]
+    type: string,
+    vertices: [number, number][],
+    center: [number, number],
+    radius: number,
+    components: Shape[]
 }
 ```
 
