@@ -1,4 +1,4 @@
-## A Hypothetical Wildflower API
+## HTTP API
 **GET /creature**  
 
 Creates a new `Creature` which can now receive observations and perform actions in response to them. Returns `Creature`.
@@ -19,7 +19,7 @@ Retrieves a list of `Event` which have occurred to the creature with id `id` sin
 
 Passes a `Motion` action to the creature with id `id` which will be executed at the beginning of the next world tick.
 
-### JSON Schema
+## JSON Schema
 `Creature` is all of the information about a *Creature* which is available to an Agent.
 ```
 {
