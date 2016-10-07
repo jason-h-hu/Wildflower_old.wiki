@@ -64,3 +64,10 @@ Passes a `Motion` action to the creature with id `id` which will be executed at 
     time: string
 }
 ```
+
+`Motion` is a physical force applied to the bulk of a creature. 
+```
+{
+   force: [number, number]
+}
+```
