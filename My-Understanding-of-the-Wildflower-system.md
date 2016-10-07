@@ -47,7 +47,15 @@ Passes a `Motion` action to the creature with id `id` which will be executed at 
 `CreatureObservation` is what is visible about one `Creature` to another `Creature`
 ```
 {
-    location: [number, number]
+    location: [number, number],
     hitBox: Shape
+}
+```
+
+`Event` is some thing that can happen to the `Creature` that an *Agent* might need to be aware of.
+```
+{
+    type: string,
+    time: string
 }
 ```
