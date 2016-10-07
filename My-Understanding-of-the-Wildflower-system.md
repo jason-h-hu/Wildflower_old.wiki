@@ -17,7 +17,7 @@ Retrieves a list of `Event` which have occurred to the creature with id `id` sin
 
 **POST /creature/{id}/move**
 
-Passes a `Motion` action to the creature with id `id` which will be executed at the beginning of the next world tick.
+Passes a `Motion` action to the creature with id `id` which will be executed at the beginning of the next world tick. Consumes `Motion`. 
 
 ## JSON Schema
 `Creature` is all of the information about a *Creature* which is available to an Agent.
@@ -57,7 +57,7 @@ Passes a `Motion` action to the creature with id `id` which will be executed at 
 }
 ```
 
-`Event` is some thing that can happen to the `Creature` that an *Agent* might need to be aware of.
+`Event` is some thing that can happen to the `Creature` that an *Agent* might need to be aware of. `type` may be `"collision"`, `"death"`, `"damage"`, `"reproduction"`.
 ```
 {
     type: string,
