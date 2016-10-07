@@ -23,7 +23,7 @@ Passes a `Motion` action to the creature with id `id` which will be executed at 
 `Creature` is all of the information about a *Creature* which is available to an Agent.
 ```
 {
-    uuid: string,
+    id: string,
     timeCreated: number,
     radius: number,
     lineOfSight: Shape
