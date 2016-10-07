@@ -73,3 +73,38 @@ Passes a `Motion` action to the creature with id `id` which will be executed at 
    force: [number, number]
 }
 ```
+## An Example Python Agent
+This agent attempts to run away from everything by moving away from the average position of all entities it can observe
+```
+import requests
+
+while True:
+    creature = requests.get('http://wildflower.host/api/creature').json()
+    
+    while creature['isAlive']:
+        observation = requests.get('http://wildflower.host/api/creature/%s/observation' % creature['id']).json()
+        num_creatures_observed = len(observation['creatures'])
+        
+        if num_creatures_observed > 0:
+            
+            observed_creature_positions = [creature_obs['location'] for creature_obs in observation['creatures']]
+            observed_creature_position_sum = reduce(
+                lambda (x1, y1), (x2, y2): (x1 + x2, y1 + y2), 
+                creature_positions, 
+                (0, 0))
+
+            observed_creature_avg_position = (
+                 creature_position_sum[0] / num_creatures_observed, 
+                 creature_position_sum[1] / num_creatures_observed)
+            
+            my_position = creature['location']
+            away_direction = (
+                 my_position[0] - observed_creature_avg_position[0], 
+                 my_position[1] - observed_creature_avg_position[1])
+            
+            move_data = { 'force': list(away_direction) }
+            requests.post('http://wildflower.host/api/creature/%s/move' % creature['id'], json=move_data)
+            
+            creature = requests.get('http://wildflower.host/api/creature/%s' % creature['id'])
+
+```
