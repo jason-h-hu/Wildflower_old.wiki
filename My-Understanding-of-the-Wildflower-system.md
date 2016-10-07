@@ -82,8 +82,7 @@ def api(endpoint):
     return 'http://wildflower.host/api/%s' % endpoint
 
 while True:
-    creature = requests.get(api('creature'))
-        .json()
+    creature = requests.get(api('creature')).json()
     
     while creature['isAlive']:
         observation = requests.get(api(creature/%s/observation' % creature['id'])).json()
