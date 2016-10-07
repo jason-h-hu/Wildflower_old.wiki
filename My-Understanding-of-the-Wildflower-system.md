@@ -89,7 +89,6 @@ while True:
         num_creatures_observed = len(observation['creatures'])
         
         if num_creatures_observed > 0:
-            
             observed_creature_positions = [
                 creature_obs['location'] 
                 for creature_obs in observation['creatures']]
