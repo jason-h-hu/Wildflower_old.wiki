@@ -27,9 +27,7 @@ Passes a `Motion` action to the creature with id `id` which will be executed at 
     position: [number, number]
     timeOfBirth: number,
     isAlive: boolean,
-    timeOfDeath: number,
-    radius: number,
-    lineOfSight: Shape
+    timeOfDeath: number
 }
 ```
 
