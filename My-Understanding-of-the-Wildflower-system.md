@@ -1,5 +1,5 @@
 ## HTTP API
-**GET /creature**  
+**POST /creature**  
 
 Creates a new `Creature` which can now receive observations and perform actions in response to them. Returns `Creature`.
 
