@@ -13,7 +13,7 @@ Retrieves a new `Observation` generated from the perspective of the Creature wit
 
 **GET /creature/{id}/events**
 
-Retrieves a list of `Event` which have occurred to the creature with id `id` since the last time this was called. 
+Retrieves a list of `Event` which have occurred to the creature with id `id` since a `Time` passed.
 
 **POST /creature/{id}/move**
 
