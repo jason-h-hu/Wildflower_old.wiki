@@ -25,7 +25,10 @@ Passes a `Motion` action to the creature with id `id` which will be executed at 
 ```
 {
     id: string,
-    position: [number, number]
+    position: {
+        x: number,
+        y: number
+    },
     timeOfBirth: number,
     isAlive: boolean,
     timeOfDeath: number
@@ -36,8 +39,14 @@ Passes a `Motion` action to the creature with id `id` which will be executed at 
 ```
 {
     type: string,
-    vertices: [number, number][],
-    center: [number, number],
+    vertices: {
+        x: number,
+        y: number
+    }[],
+    center: {
+        x: number,
+        y: number
+    },
     radius: number,
     components: Shape[]
 }
@@ -53,7 +62,10 @@ Passes a `Motion` action to the creature with id `id` which will be executed at 
 `CreatureObservation` is what is visible about one `Creature` to another `Creature`
 ```
 {
-    location: [number, number],
+    location: {
+        x: number,
+        y: number
+    },
     hitBox: Shape
 }
 ```
@@ -69,7 +81,10 @@ Passes a `Motion` action to the creature with id `id` which will be executed at 
 `Motion` is a physical force applied to the bulk of a creature. 
 ```
 {
-   force: [number, number]
+   force: {
+        x: number,
+        y: number
+    }
 }
 ```
 
