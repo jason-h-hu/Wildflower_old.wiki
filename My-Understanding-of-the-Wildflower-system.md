@@ -2,6 +2,7 @@
 **POST /creature**  
 
 Creates a new `Creature` which can now receive observations and perform actions in response to them. Returns `Creature`.
+Accepts `Location`.
 
 **GET /creature/{id}**
 
@@ -69,6 +70,16 @@ Passes a `Motion` action to the creature with id `id` which will be executed at 
 ```
 {
    force: [number, number]
+}
+```
+
+`Location` is a point in the world.
+```
+{
+    location: {
+        x: number,
+        y: number
+    }
 }
 ```
 ## An Example Python Agent
