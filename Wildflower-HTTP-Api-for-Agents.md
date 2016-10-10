@@ -1,34 +1,30 @@
 ## HTTP API
 **POST /creature**  
+`Vector2f` → `Creature`
 
-Creates a new `Creature` which can now receive observations and perform actions in response to them. Returns `Creature`.
-Accepts `Location`.
+Adds a new Creature to the world, returns that creature. The Creature's id can now be used in other API endpoints to control the Creature, or observe the world from its perspective.
 
-**GET /creature/{id}**
+**GET /creature/:id**  
+` ` → `Creature`
 
-Retrieves information about a `Creature` with a specific `id`
+Retrieves information about a Creature with a specific id
 
-**GET /creature/{id}/observation**
+**GET /creature/:id/observation**  
+` ` → `Observation`
 
-Retrieves a new `Observation` generated from the perspective of the Creature with ID `id`.
+Retrieves a new Observation generated from the perspective of the Creature with a specific id.
 
-**GET /creature/{id}/events**
+**POST /creature/:id/move**  
+`Vector2f` → ` `
 
-Retrieves a list of `Event` which have occurred to the creature with id `id` since a `Time` passed.
-
-**POST /creature/{id}/move**
-
-Passes a `Motion` action to the creature with id `id` which will be executed at the beginning of the next world tick. Consumes `Motion`. 
+Applies a force to the body of a Creature with a specific Id.
 
 ## JSON Schema
 `Creature` is all of the information about a *Creature* which is available to an Agent.
 ```
 {
     id: string,
-    position: {
-        x: number,
-        y: number
-    },
+    position: Vector2f,
     timeOfBirth: number,
     isAlive: boolean,
     timeOfDeath: number
