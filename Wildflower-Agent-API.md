@@ -1,3 +1,5 @@
+The Wildflower Agent API is a HTTP API which Agents can use to communicate with the Wildflower Server in order to control a Creature, and observe the world.
+
 ## Endpoints
 **POST /creature**  
 `Vector2f` → `Creature`
