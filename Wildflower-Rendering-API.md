@@ -4,5 +4,13 @@ The Wildflower Rendering API is a WebSocket API that a Wildflower Rendering Clie
 The Wildflower Server expects that a Rendering Client identify itself via a UUID, which should be the first message sent to each of the Wildflower WebSocket API endpoints.
 
 ## Rendering Endpoints
+**/viewport**  
+`Viewport` → ` `
+This endpoint should be used to set the current viewport of the Rendering Client
+
 **/entity**  
-` ` 
+` ` → `RenderableEntity (stream)`
+This endpoint will broadcast the set of Entities which are visible in the viewport of this Rendering Client. 
+
+## JSON Schema
+`Viewport`
