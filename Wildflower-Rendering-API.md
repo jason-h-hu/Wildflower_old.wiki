@@ -13,6 +13,14 @@ This endpoint should be used to set the current viewport of the Rendering Client
 This endpoint will broadcast the set of Entities which are visible in the viewport of this Rendering Client. 
 
 ## JSON Schema
+`Vector2f` is a two-vector with floating point values.
+```
+{
+    x: number,
+    y: number
+}
+```
+
 `Viewport` is a rectangular, axis-aligned region of the Wildflower world
 ```
 {
