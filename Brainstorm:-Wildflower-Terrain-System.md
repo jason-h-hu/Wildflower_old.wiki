@@ -1,1 +1,0 @@
-The following describes an initial plan for the way the 2D Terrain in Wildflower can be generated. Heavily inspired by Minecraft's terrain generation system.
