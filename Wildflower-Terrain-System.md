@@ -2,7 +2,7 @@ The following describes an initial plan for the way the 2D Terrain in Wildflower
 
 ## Rendering
 ### API
-I will describe the rendering setup from the top down. The terrain rendering API will consist of a single WebSocket endpoint, `/terrain` which will periodically stream messages of type `TerrainTile[]` in response to the shifting Viewport of the client. The JSON schema for `TerrainTile` is:
+The terrain rendering API will consist of a single WebSocket endpoint, `/terrain` which will periodically stream messages of type `TerrainTile[]` in response to the shifting Viewport of the client. The JSON schema for `TerrainTile` is:
 ```
 {
     upperLeft: Vector2f,
