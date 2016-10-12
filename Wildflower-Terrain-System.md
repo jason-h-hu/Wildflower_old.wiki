@@ -6,11 +6,27 @@ The terrain rendering API will consist of a single WebSocket endpoint, `/terrain
 ```
 {
     upperLeft: Vector2f,
-    xDimension: number,
-    yDimension: number,
-    terrainPeriod: number
+    xCount: number,
+    yCount: number,
+    gap: number
     terrain: number[][]
 }
+
+                   |= gap =|
+                   |======== xCount =======| 
+ upperLeft // ---> 0 - - - 0 - - - 1 - - - 1 
+                   |       |       |       |  
+                   |       |       |       |
+                   0 - - - 1 - - - 1 - - - 0 <---- // terrain values are defined at the corners of 
+                   |       |       |       |       // the TerrainTile's grid. Filling in the color   
+                   |       |       |       |       // in the middle is up to the implementation of
+                   1 - - - 2 - - - 2 - - - 1 <---- // the rendering client itself.
+                   |       |       |       |       
+                   |       |       |       |
+                   1 - - - 2 - - - 2 - - - 3  
+                   |       |       |       |
+                   |       |       |       |
+                   1 - - - 1 - - - 2 - - - 3
 ```
 This represents a sort of map tile of the world, with the actual terrain information within being stored in the 2D array of numbers within. Each number will be an integer, and will represent a certain kind of terrain (e.g. `0 = grass, 1 = mud, 2 = water, 3 = rock`). It is the responsibility of the specific client to decide how to render this however it chooses.
 
