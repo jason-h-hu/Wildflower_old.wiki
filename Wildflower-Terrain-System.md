@@ -20,7 +20,7 @@ The terrain rendering API will consist of a single WebSocket endpoint, `/terrain
                    0 - - - 1 - - - 1 - - - 0 <---- // terrain values are defined at 
                    |       |       |       |       // the corners of the TerrainTile's    
                    |       |       |       |       // grid. Filling in the color in 
-                   1 - - - 2 - - - 2 - - - 1 <---- // the middle is up to the implementation 
+                   1 - - - 2 - - - 2 - - - 1 <---- // the middle is up to the code 
                    |       |       |       |       // of the rendering client itself.
                    |       |       |       |
                    1 - - - 2 - - - 2 - - - 3  
