@@ -14,7 +14,6 @@ The terrain rendering API will consist of a single WebSocket endpoint, `/terrain
 ```
 
 ```
-
                    |= gap =|
                    |======== xCount =======| 
  upperLeft // ---> 0 - - - 0 - - - 1 - - - 1 
