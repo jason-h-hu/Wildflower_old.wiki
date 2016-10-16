@@ -12,6 +12,13 @@ This endpoint should be used to set the current viewport of the Rendering Client
 ` ` → `RenderableEntity (stream)`  
 This endpoint will broadcast the set of Entities which are visible in the viewport of this Rendering Client. 
 
+**/terrain**
+` ` → `TerrainTile (stream)`
+This endpoint will broadcast the set of TerrainTiles which are visible in the viewport of this Rendering Client.
+
+## On Streamed Endpoints
+Endpoints which are marked with `(stream)` will broadcast messages consisting of their JSON type **or** a blank message indicating that the client should clear its list of that type. This is done instead of having the endpoints send JSON Arrays in order to keep message sizes under the limit of `2^16` characters.
+
 ## JSON Schema
 `Vector2f` is a two-vector with floating point values.
 ```
