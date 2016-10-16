@@ -12,7 +12,7 @@ This endpoint should be used to set the current viewport of the Rendering Client
 ` ` → `RenderableEntity (stream)`  
 This endpoint will broadcast the set of Entities which are visible in the viewport of this Rendering Client. 
 
-**/terrain**
+**/terrain**  
 ` ` → `TerrainTile (stream)`  
 This endpoint will broadcast the set of TerrainTiles which are visible in the viewport of this Rendering Client.
 
