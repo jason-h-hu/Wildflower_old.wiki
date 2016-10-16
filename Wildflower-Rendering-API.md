@@ -59,18 +59,22 @@ This endpoint will broadcast the set of TerrainTiles which are visible in the vi
 `TerrainTile` is a 2D axis aligned rectangular section of the world's terrain.
 ```
 {
-    upperLeft: Vector2f,
+    index: Vector2f,
     xCount: number,
     yCount: number,
     gap: number
     terrain: number[][]
 }
 ```
-
+`index` is the position of this tile in the array of all tiles, so is a vector of two integers. The actual world position of the tile can be computed as 
+```
+L = (index.x * gap * xCount, index.y * gap * yCount)
+```
+A visual
 ```
                    |= gap =|
                    |======== xCount =======| 
- upperLeft // ---> 0 - - - 0 - - - 1 - - - 1 
+         L // ---> 0 - - - 0 - - - 1 - - - 1 
                    |       |       |       |  
                    |       |       |       |
                    0 - - - 1 - - - 1 - - - 0 <---- // terrain values are defined at
