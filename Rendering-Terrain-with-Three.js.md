@@ -7,3 +7,6 @@ In order to actually color the Meshes which have been converted from Terrain Til
 
 ## Camera
 In order to pan and zoom around the world, you'll have to move the [`THREE.Camera`](https://threejs.org/docs/index.html#Reference/Cameras/Camera) around. Camera positioning in 3D largely involves telling the Camera where it is, which way is up, and what it's looking at ([This JSFiddle](http://jsfiddle.net/VsWb9/991/) might help you get started). You'll have to position it so that it's facing directly at the plane in which you've rendered the terrain tiles. In order to get the server to send you the right area of the world to render, you'll have to compute the intersection between the camera's [view frustum](http://www.lighthouse3d.com/wp-content/uploads/2011/04/vf.gif) and the plane of the tiles and pass that message along the `/viewport` websocket connection.
+
+## Rendering Creatures 
+Once the Terrain is rendered, we'll also have to render creatures on top of it. Presumably you can just for now make some Meshes with [`THREE.CircleGeometry`](https://threejs.org/docs/index.html#Reference/Geometries/CircleGeometry) and whatever color you want. In the future, creatures could have a more complex look.
